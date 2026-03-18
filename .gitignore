@@ -1,0 +1,11 @@
+# Datos (demasiado grandes para GitHub)
+*.csv
+
+
+# Jupyter
+.ipynb_checkpoints/
+__pycache__/
+
+# Entornos virtuales
+.env
+venv/

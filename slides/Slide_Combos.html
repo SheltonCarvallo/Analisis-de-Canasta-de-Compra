@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide Cross-Selling: Propuesta de Combos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --gold: #D4AF37;
+            --gold-muted: rgba(212, 175, 55, 0.15);
+            --white: #ffffff;
+            --gray: #a0a0a0;
+            --card-bg: #161616;
+            --accent-gradient: linear-gradient(135deg, #D4AF37 0%, #8A6E2F 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        h1 { font-family: 'Poppins', sans-serif; font-size: 32px; letter-spacing: -0.5px; }
+        h1 span { color: var(--gold); }
+
+        .context-badge {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-row {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .stat-card.highlight {
+            border: 1px solid var(--gold);
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+        }
+
+        .stat-val {
+            display: block;
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-label { font-size: 13px; color: var(--gray); }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr;
+            gap: 30px;
+            flex-grow: 1;
+        }
+
+        /* CORRECCIÓN DEL GRÁFICO */
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bar-wrapper {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px; /* Altura fija para control de espacio */
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .bar {
+            width: 50px;
+            border-radius: 6px 6px 0 0;
+            background: rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .bar.active { background: var(--accent-gradient); }
+
+        /* Estilo para los precios sobre las barras */
+        .bar-value { 
+            font-size: 15px; 
+            font-weight: 700; 
+            margin-bottom: 10px;
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .bar-label { 
+            font-size: 11px; 
+            margin-top: 15px; 
+            text-align: center; 
+            color: var(--gray); 
+            line-height: 1.3;
+        }
+
+        /* COMBOS */
+        .combos-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .combo-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .combo-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold-muted);
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .combo-header { font-size: 18px; font-weight: 700; margin-bottom: 15px; color: var(--gold); }
+        
+        .product-list { margin-bottom: 20px; list-style: none; }
+        .product-list li {
+            font-size: 13px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .combo-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .mini-stat {
+            background: rgba(255,255,255,0.03);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .mini-val { display: block; font-size: 16px; font-weight: 700; }
+        .mini-lbl { font-size: 10px; color: var(--gray); text-transform: uppercase; }
+
+        .growth-tag { color: #4ade80; font-size: 12px; font-weight: 700; }
+
+        footer {
+            margin-top: auto;
+            padding-top: 20px;
+            font-size: 11px;
+            color: var(--gray);
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <div class="context-badge">Market Basket Analysis | N = 371,001 órdenes</div>
+            <h1>Cross-Selling: <span>Propuesta de Combos Promocionales</span></h1>
+        </div>
+        <div style="text-align: right;">
+            <div class="context-badge">Ancla: SKU 41108238</div>
+            <div style="font-size: 14px; font-weight: 600;">Club Premium Platino 6x355ml</div>
+        </div>
+    </header>
+
+    <div class="hero-row">
+        <div class="stat-card">
+            <span class="stat-label">Órdenes Analizadas</span>
+            <span class="stat-val">371K</span>
+            <span class="stat-label">1.8M Líneas de Venta</span>
+        </div>
+        <div class="stat-card highlight">
+            <span class="stat-label">Impacto Estimado (Combo 2)</span>
+            <span class="stat-val">$1.19M</span>
+            <span class="stat-label">Adopción Proyectada: 30%</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Co-ocurrencia Max</span>
+            <span class="stat-val">107,302</span>
+            <span class="stat-label">Par: Platino + Corona</span>
+        </div>
+    </div>
+
+    <div class="main-grid">
+        <div class="chart-container">
+            <div class="chart-title">
+                <i class="fa-solid fa-chart-line" style="color: var(--gold);"></i>
+                CRECIMIENTO TICKET PROMEDIO (AOV)
+            </div>
+            <div class="bar-wrapper">
+                <div class="bar-group">
+                    <span class="bar-value">$171.54</span>
+                    <div class="bar" style="height: 120px;"></div>
+                    <span class="bar-label">Ticket<br>Actual</span>
+                </div>
+                <div class="bar-group">
+                    <span class="bar-value">$173.36</span>
+                    <div class="bar active" style="height: 140px;"></div>
+                    <span class="bar-label">Combo 1<br><strong>(+1.06%)</strong></span>
+                </div>
+                <div class="bar-group">
+                    <span class="bar-value">$174.76</span>
+                    <div class="bar active" style="height: 160px;"></div>
+                    <span class="bar-label">Combo 2<br><strong>(+1.88%)</strong></span>
+                </div>
+            </div>
+            <div style="margin-top: 10px; font-size: 11px; color: var(--gray); text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px; font-style: italic;">
+                "La optimización del mix de productos eleva el piso de rentabilidad por orden."
+            </div>
+        </div>
+
+        <div class="combos-container">
+            <div class="combo-card">
+                <div class="combo-badge">Frecuencia</div>
+                <div class="combo-header">Mix de Marcas</div>
+                <ul class="product-list">
+                    <li><i class="fa-solid fa-check" style="color: var(--gold);"></i> Platino Pack 6</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--gold);"></i> Corona Sixpack</li>
+                </ul>
+                <div class="combo-metrics">
+                    <div class="mini-stat"><span class="mini-lbl">Dcto.</span><span class="mini-val" style="color:#4ade80;">10%</span></div>
+                    <div class="mini-stat"><span class="mini-lbl">Upside</span><span class="growth-tag">+1.06%</span></div>
+                </div>
+            </div>
+
+            <div class="combo-card" style="border: 1px solid var(--gold);">
+                <div class="combo-badge">Loyalty</div>
+                <div class="combo-header">Family Club</div>
+                <ul class="product-list">
+                    <li><i class="fa-solid fa-check" style="color: var(--gold);"></i> Platino Pack 6</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--gold);"></i> Botella Pack 6</li>
+                </ul>
+                <div class="combo-metrics">
+                    <div class="mini-stat"><span class="mini-lbl">Dcto.</span><span class="mini-val" style="color:#4ade80;">20%</span></div>
+                    <div class="mini-stat"><span class="mini-lbl">Upside</span><span class="growth-tag">+1.88%</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <span>Propuesta Estratégica Cross-Selling 2026</span>
+        <span>Confidencial - Dirección Comercial</span>
+    </footer>
+
+</body>
+</html>
