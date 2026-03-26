@@ -45,6 +45,9 @@ Los archivos de datos **no están incluidos en el repositorio** por su tamaño (
 - **Combo 1** (Club Platino + Corona Combo, 10% desc.): proyecta +1.06% en AOV
 - **Combo 2** (Club Platino + Club Clásica Botella, 20% desc.): proyecta +1.88% en AOV
 
+![EDA](slides/EDA.png)
+![Propuesta combos](slides/Combos.png)
+
 ## Slides de presentación
 
 En la carpeta `slides/` se incluyen dos presentaciones HTML con los hallazgos del análisis:
